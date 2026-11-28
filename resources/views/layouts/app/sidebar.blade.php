@@ -37,7 +37,7 @@
                 </flux:sidebar.item>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
-                    <flux:sidebar.item as="button" type="submit" icon="arrow-left-start-on-rectangle" variant="danger" class="w-full">
+                    <flux:sidebar.item as="button" type="submit" icon="arrow-left-start-on-rectangle" variant="danger" class="w-full !text-red-500">
                         خروج از میزکار
                     </flux:sidebar.item>
                 </form>
