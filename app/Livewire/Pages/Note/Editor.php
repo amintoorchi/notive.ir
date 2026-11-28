@@ -85,6 +85,17 @@ class Editor extends Component
         }
     }
 
+    public function delete(): void
+    {
+        if (! $this->note) {
+            return;
+        }
+
+        auth()->user()->notes()->findOrFail($this->note->id)->delete();
+
+        $this->redirectRoute('note.index', navigate: true);
+    }
+
     public function render()
     {
         return view('pages.note.editor');
