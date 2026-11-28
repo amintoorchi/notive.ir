@@ -1,4 +1,4 @@
-<x-layouts::auth :title="__('Two-factor authentication')">
+<x-layouts::auth :title="__('تأیید هویت دو مرحله‌ای')">
     <div class="flex flex-col gap-6">
         <div
             class="relative w-full h-auto"
@@ -31,19 +31,19 @@
         >
             <div x-show="!showRecoveryInput">
                 <x-auth-header
-                    :title="__('Authentication code')"
-                    :description="__('Enter the authentication code provided by your authenticator application.')"
+                    :title="__('کد تأیید هویت')"
+                    :description="__('کد تأیید را از برنامه احراز هویت خود وارد کنید.')"
                 />
             </div>
 
             <div x-show="showRecoveryInput">
                 <x-auth-header
-                    :title="__('Recovery code')"
-                    :description="__('Please confirm access to your account by entering one of your emergency recovery codes.')"
+                    :title="__('کد بازیابی')"
+                    :description="__('برای تأیید دسترسی به حساب خود، یکی از کدهای بازیابی اضطراری را وارد کنید.')"
                 />
             </div>
 
-            <form method="POST" action="{{ route('two-factor.login.store') }}">
+            <form method="POST" action="{{ route('two-factor.login.store') }}" dir="rtl">
                 @csrf
 
                 <div class="space-y-5 text-center">
@@ -53,10 +53,10 @@
                                 x-model="code"
                                 length="6"
                                 name="code"
-                                label="OTP Code"
+                                label="کد تأیید"
                                 label:sr-only
                                 class="mx-auto"
-                             />
+                            />
                         </div>
                     </div>
 
@@ -69,6 +69,8 @@
                                 x-bind:required="showRecoveryInput"
                                 autocomplete="one-time-code"
                                 x-model="recovery_code"
+                                placeholder="کد بازیابی را وارد کنید"
+                                class="text-right"
                             />
                         </div>
 
@@ -84,15 +86,27 @@
                         type="submit"
                         class="w-full"
                     >
-                        {{ __('Continue') }}
+                        {{ __('تأیید و ورود') }}
                     </flux:button>
                 </div>
 
                 <div class="mt-5 space-x-0.5 text-sm leading-5 text-center">
-                    <span class="opacity-50">{{ __('or you can') }}</span>
+                    <span class="opacity-50">{{ __('یا') }}</span>
+
                     <div class="inline font-medium underline cursor-pointer opacity-80">
-                        <span x-show="!showRecoveryInput" @click="toggleInput()">{{ __('login using a recovery code') }}</span>
-                        <span x-show="showRecoveryInput" @click="toggleInput()">{{ __('login using an authentication code') }}</span>
+                        <span
+                            x-show="!showRecoveryInput"
+                            @click="toggleInput()"
+                        >
+                    {{ __('ورود با کد بازیابی') }}
+                        </span>
+
+                        <span
+                            x-show="showRecoveryInput"
+                            @click="toggleInput()"
+                        >
+                    {{ __('ورود با کد تأیید') }}
+                        </span>
                     </div>
                 </div>
             </form>
