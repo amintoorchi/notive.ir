@@ -199,23 +199,78 @@
                         </div>
                     </a>
 
-                    <footer class="flex items-center justify-between border-t border-zinc-100 px-5 py-3.5 dark:border-zinc-800">
+                    <footer class="flex items-center justify-between border-t border-zinc-100 pl-1 pr-5 py-3.5 dark:border-zinc-800">
 
                         <span class="text-xs text-zinc-400">
                             {{ $note->updated_at->diffForHumans() }}
                         </span>
 
-                        <button
-                            type="button"
-                            wire:click="togglePin('{{ $note->id }}')"
-                        >
-                            @if ($note->is_pinned)
-                                <flux:icon name="star" variant="solid" />
-                            @else
-                                <flux:icon name="star" />
-                            @endif
-                        </button>
+                        <div class="flex flex-row items-center gap-2">
 
+                            {{-- Pin --}}
+                            <button
+                                type="button"
+                                wire:click="togglePin('{{ $note->id }}')"
+                                @class([
+                                    'flex size-9 shrink-0 items-center justify-center rounded-xl transition',
+                                    'bg-blue-50 text-blue-500 dark:bg-blue-950/30' => $note->is_pinned,
+                                    'text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-100' => ! $note->is_pinned,
+                                ])
+                                title="{{ $note->is_pinned ? 'برداشتن سنجاق' : 'سنجاق کردن' }}"
+                            >
+                                @if ($note->is_pinned)
+                                    <flux:icon name="star" variant="solid" class="size-[18px]" />
+                                @else
+                                    <flux:icon name="star" class="size-[18px]" />
+                                @endif
+                            </button>
+
+                            {{-- Delete --}}
+                            <flux:modal.trigger name="delete-note-{{ $note->id }}">
+                                <button
+                                    type="button"
+                                    class="flex size-9 shrink-0 items-center justify-center rounded-xl text-zinc-500 transition hover:bg-red-50 hover:text-red-500 dark:hover:bg-red-950/30"
+                                    title="حذف یادداشت"
+                                >
+                                    <flux:icon name="trash" class="size-[18px]" />
+                                </button>
+                            </flux:modal.trigger>
+
+                            <flux:modal name="delete-note-{{ $note->id }}" class="min-w-[320px]">
+                                <div class="space-y-6">
+                                    <div class="flex flex-col items-center gap-3 text-center">
+                                        <div class="flex size-12 items-center justify-center rounded-2xl bg-red-50 text-red-500 dark:bg-red-950/30">
+                                            <flux:icon name="trash" class="size-6" />
+                                        </div>
+
+                                        <div class="space-y-1">
+                                            <flux:heading size="lg">حذف یادداشت</flux:heading>
+                                            <flux:text class="text-sm text-zinc-500">
+                                                آیا از حذف این یادداشت مطمئنی؟
+                                                <br>
+                                                این عملیات قابل بازگشت نیست.
+                                            </flux:text>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex gap-2">
+                                        <flux:modal.close>
+                                            <flux:button variant="ghost" class="flex-1">
+                                                انصراف
+                                            </flux:button>
+                                        </flux:modal.close>
+
+                                        <flux:button
+                                            variant="danger"
+                                            class="flex-1"
+                                            wire:click="delete('{{ $note->id }}')"
+                                        >
+                                            حذف یادداشت
+                                        </flux:button>
+                                    </div>
+                                </div>
+                            </flux:modal>
+                        </div>
                     </footer>
 
                 </article>
