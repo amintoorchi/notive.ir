@@ -12,7 +12,3 @@ if ("serviceWorker" in navigator) {
 
 
 
-
-
-
-
