@@ -1,4 +1,4 @@
-const cacheName = "notive-cache-v1";
+const cacheName = "notive-ir-cache-v1";
 
 self.addEventListener("install", function(event) {
     event.waitUntil(
