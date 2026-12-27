@@ -43,14 +43,5 @@
             "type": "image/png",
             "purpose": "maskable"
         }
-    ],
-
-    "shortcuts": [
-        {
-            "name": "Home",
-            "short_name": "Home | خانه",
-            "description": "ورود به صفحه‌اصلی",
-            "url": "/"
-        }
     ]
 }
