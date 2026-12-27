@@ -1,7 +1,7 @@
 if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("/sw.js")
         .then(function(registration) {
-            console.log("Sw Registered Successfully");
+            console.log("Sw Registered Successssfully");
         })
         .catch(function(error) {
             console.log(`Error : ${error}`);
@@ -9,6 +9,3 @@ if ("serviceWorker" in navigator) {
 } else {
     console.error("service worker not supported !");
 }
-
-
-
