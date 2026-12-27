@@ -15,8 +15,6 @@
     "background_color": "#ffffff",
     "theme_color": "#ffffff",
 
-    "categories": ["tools", "utilities"],
-
     "icons": [
         {
             "src": "/icons/manifest-icon-192.maskable.png",
