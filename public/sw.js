@@ -24,7 +24,7 @@ self.addEventListener('activate', function(event) {
 });
 
 self.addEventListener("fetch", function (event) {
-    console.log("fetch function run succesfully !")
+    console.log("fetch functionn run")
     event.respondWith(
         caches.match(event.request).then(function (response) {
             if (response) {

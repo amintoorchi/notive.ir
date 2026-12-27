@@ -3,7 +3,6 @@
     "name": "Notive | نوتیو",
     "short_name": "Notive | نوتیو",
     "description": "The Simple Note Application",
-    "lang": "fa",
     "dir": "rtl",
 
     "start_url": "/",
