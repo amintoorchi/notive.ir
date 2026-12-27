@@ -23,8 +23,10 @@
 
     <section class="grid grid-cols-1 gap-3 sm:grid-cols-3">
 
-        <div class="flex items-center gap-4 rounded-lg border border-zinc-200/80 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
-            <div class="flex size-11 shrink-0 items-center justify-center rounded-lg bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+        <div
+            class="flex items-center gap-4 rounded-lg border border-zinc-200/80 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+            <div
+                class="flex size-11 shrink-0 items-center justify-center rounded-lg bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
                 <flux:icon name="document-text" class="size-5" />
             </div>
 
@@ -40,8 +42,10 @@
         </div>
 
         {{-- Pinned Notes --}}
-        <div class="flex items-center gap-4 rounded-lg border border-zinc-200/80 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
-            <div class="flex size-11 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-950/30 dark:text-blue-400">
+        <div
+            class="flex items-center gap-4 rounded-lg border border-zinc-200/80 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+            <div
+                class="flex size-11 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-950/30 dark:text-blue-400">
                 <flux:icon name="star" size="xs" />
             </div>
 
@@ -56,8 +60,10 @@
             </div>
         </div>
 
-        <div class="flex items-center gap-4 rounded-lg border border-zinc-200/80 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
-            <div class="flex size-11 shrink-0 items-center justify-center rounded-lg bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+        <div
+            class="flex items-center gap-4 rounded-lg border border-zinc-200/80 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+            <div
+                class="flex size-11 shrink-0 items-center justify-center rounded-lg bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
                 <flux:icon name="globe-alt" class="size-5" />
             </div>
 
@@ -92,11 +98,7 @@
             </div>
 
             <div class="w-full sm:max-w-xs">
-                <flux:input
-                    placeholder="جستجو میان یادداشت‌ها"
-                    icon="magnifying-glass"
-                    clearable
-                />
+                <flux:input placeholder="جستجو میان یادداشت‌ها" icon="magnifying-glass" clearable />
             </div>
 
         </div>
@@ -105,38 +107,26 @@
         {{-- Filters --}}
         <div class="flex items-center gap-2 overflow-x-auto pb-1">
 
-            <button
-                type="button"
-                wire:click="$set('filter', 'all')"
-                class="inline-flex h-9 shrink-0 items-center gap-2 rounded-lg px-3 text-sm font-medium transition
+            <button type="button" wire:click="$set('filter', 'all')" class="inline-flex h-9 shrink-0 items-center gap-2 rounded-lg px-3 text-sm font-medium transition
                 {{ $filter === 'all'
-                    ? 'bg-accent text-white'
-                    : 'text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800' }}"
-            >
+    ? 'bg-accent text-white'
+    : 'text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800' }}">
                 همه
                 <span class="opacity-70">{{ $this->allNotes->count() }}</span>
             </button>
 
-            <button
-                type="button"
-                wire:click="$set('filter', 'pinned')"
-                class="inline-flex h-9 shrink-0 items-center gap-2 rounded-lg px-3 text-sm font-medium transition
+            <button type="button" wire:click="$set('filter', 'pinned')" class="inline-flex h-9 shrink-0 items-center gap-2 rounded-lg px-3 text-sm font-medium transition
                 {{ $filter === 'pinned'
-                    ? 'bg-accent text-white'
-                    : 'text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800' }}"
-            >
+    ? 'bg-accent text-white'
+    : 'text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800' }}">
                 سنجاق‌شده
                 <span class="opacity-70">{{ $this->allNotes->where('is_pinned', true)->count() }}</span>
             </button>
 
-            <button
-                type="button"
-                wire:click="$set('filter', 'public')"
-                class="inline-flex h-9 shrink-0 items-center gap-2 rounded-lg px-3 text-sm font-medium transition
+            <button type="button" wire:click="$set('filter', 'public')" class="inline-flex h-9 shrink-0 items-center gap-2 rounded-lg px-3 text-sm font-medium transition
                 {{ $filter === 'public'
-                    ? 'bg-accent text-white'
-                    : 'text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800' }}"
-            >
+    ? 'bg-accent text-white'
+    : 'text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800' }}">
                 <flux:icon name="globe-alt" class="size-4" />
                 عمومی
                 <span class="opacity-70">{{ $this->allNotes->where('is_public', true)->count() }}</span>
@@ -153,127 +143,110 @@
 
                 @foreach ($this->notes as $note)
 
-                <article
-                    wire:key="note-{{ $note->id }}"
-                    class="group relative flex min-h-56 flex-col overflow-hidden rounded-lg border border-zinc-200/80 bg-white transition duration-200 hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
-                >
+                    <article wire:key="note-{{ $note->id }}"
+                        class="group relative flex min-h-56 flex-col overflow-hidden rounded-lg border border-zinc-200/80 bg-white transition duration-200 hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700">
 
-                    <a
-                        href="{{ route('note.editor', ['note' => $note->id]) }}"
-                        wire:navigate
-                        class="flex flex-1 flex-col"
-                    >
-                        {{-- Note Content --}}
-                        <div class="flex flex-1 flex-col gap-3 p-5">
+                        <a href="{{ route('note.editor', ['note' => $note->id]) }}" wire:navigate class="flex flex-1 flex-col">
+                            {{-- Note Content --}}
+                            <div class="flex flex-1 flex-col gap-3 p-5">
 
-                            {{-- Metadata --}}
-                            <div class="flex items-center justify-between gap-3">
-                                <div class="flex items-center gap-2">
-                                    @if ($note->is_pinned)
-                                        <span class="inline-flex items-center gap-1 rounded-md bg-blue-50 px-2 py-1 text-xs font-medium text-blue-700 dark:bg-blue-950/30 dark:text-blue-400">
-                                            <flux:icon name="star" variant="solid" class="size-[18px]" />سنجاق شده
+                                {{-- Metadata --}}
+                                <div class="flex items-center justify-between gap-3">
+                                    <div class="flex items-center gap-2">
+                                        @if ($note->is_pinned)
+                                            <span
+                                                class="inline-flex items-center gap-1 rounded-md bg-blue-50 px-2 py-1 text-xs font-medium text-blue-700 dark:bg-blue-950/30 dark:text-blue-400">
+                                                <flux:icon name="star" variant="solid" class="size-[18px]" />سنجاق شده
+                                            </span>
+                                        @endif
+                                    </div>
+
+                                    <div class="flex items-center gap-1.5 text-zinc-400">
+                                        <flux:icon name="{{ $note->is_public ? 'globe-alt' : 'lock-closed' }}" class="size-4" />
+
+                                        <span class="text-xs">
+                                            {{ $note->is_public ? 'عمومی' : 'خصوصی' }}
                                         </span>
-                                    @endif
+                                    </div>
                                 </div>
 
-                                <div class="flex items-center gap-1.5 text-zinc-400">
-                                    <flux:icon
-                                        name="{{ $note->is_public ? 'globe-alt' : 'lock-closed' }}"
-                                        class="size-4"
-                                    />
+                                <h3 class="line-clamp-2 text-base font-semibold leading-7 text-zinc-900 dark:text-white">
+                                    {{ $note->title ?: 'بدون عنوان' }}
+                                </h3>
 
-                                    <span class="text-xs">
-                                        {{ $note->is_public ? 'عمومی' : 'خصوصی' }}
-                                    </span>
-                                </div>
+                                <p class="line-clamp-5 text-sm leading-7 text-zinc-500 dark:text-zinc-400">
+                                    {{ $note->body ?: 'این یادداشت هنوز محتوایی ندارد.' }}
+                                </p>
+
                             </div>
+                        </a>
 
-                            <h3 class="line-clamp-2 text-base font-semibold leading-7 text-zinc-900 dark:text-white">
-                                {{ $note->title ?: 'بدون عنوان' }}
-                            </h3>
+                        <footer
+                            class="flex items-center justify-between border-t border-zinc-100 pl-1 pr-5 py-3.5 dark:border-zinc-800">
 
-                            <p class="line-clamp-5 text-sm leading-7 text-zinc-500 dark:text-zinc-400">
-                                {{ $note->body ?: 'این یادداشت هنوز محتوایی ندارد.' }}
-                            </p>
+                            <span class="text-xs text-zinc-400">
+                                {{ $note->updated_at->diffForHumans() }}
+                            </span>
 
-                        </div>
-                    </a>
+                            <div class="flex flex-row items-center gap-2">
 
-                    <footer class="flex items-center justify-between border-t border-zinc-100 pl-1 pr-5 py-3.5 dark:border-zinc-800">
-
-                        <span class="text-xs text-zinc-400">
-                            {{ $note->updated_at->diffForHumans() }}
-                        </span>
-
-                        <div class="flex flex-row items-center gap-2">
-
-                            {{-- Pin --}}
-                            <button
-                                type="button"
-                                wire:click="togglePin('{{ $note->id }}')"
-                                @class([
+                                {{-- Pin --}}
+                                <button type="button" wire:click="togglePin('{{ $note->id }}')" @class([
                                     'flex size-9 shrink-0 items-center justify-center rounded-xl transition',
                                     'bg-blue-50 text-blue-500 dark:bg-blue-950/30' => $note->is_pinned,
-                                    'text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-100' => ! $note->is_pinned,
-                                ])
-                                title="{{ $note->is_pinned ? 'برداشتن سنجاق' : 'سنجاق کردن' }}"
-                            >
-                                @if ($note->is_pinned)
-                                    <flux:icon name="star" variant="solid" class="size-[18px]" />
-                                @else
-                                    <flux:icon name="star" class="size-[18px]" />
-                                @endif
-                            </button>
-
-                            {{-- Delete --}}
-                            <flux:modal.trigger name="delete-note-{{ $note->id }}">
-                                <button
-                                    type="button"
-                                    class="flex size-9 shrink-0 items-center justify-center rounded-xl text-zinc-500 transition hover:bg-red-50 hover:text-red-500 dark:hover:bg-red-950/30"
-                                    title="حذف یادداشت"
-                                >
-                                    <flux:icon name="trash" class="size-[18px]" />
+                                    'text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-100' => !$note->is_pinned,
+                                ]) title="{{ $note->is_pinned ? 'برداشتن سنجاق' : 'سنجاق کردن' }}">
+                                    @if ($note->is_pinned)
+                                        <flux:icon name="star" variant="solid" class="size-[18px]" />
+                                    @else
+                                        <flux:icon name="star" class="size-[18px]" />
+                                    @endif
                                 </button>
-                            </flux:modal.trigger>
 
-                            <flux:modal name="delete-note-{{ $note->id }}" class="min-w-[320px]">
-                                <div class="space-y-6">
-                                    <div class="flex flex-col items-center gap-3 text-center">
-                                        <div class="flex size-12 items-center justify-center rounded-2xl bg-red-50 text-red-500 dark:bg-red-950/30">
-                                            <flux:icon name="trash" class="size-6" />
+                                {{-- Delete --}}
+                                <flux:modal.trigger name="delete-note-{{ $note->id }}">
+                                    <button type="button"
+                                        class="flex size-9 shrink-0 items-center justify-center rounded-xl text-zinc-500 transition hover:bg-red-50 hover:text-red-500 dark:hover:bg-red-950/30"
+                                        title="حذف یادداشت">
+                                        <flux:icon name="trash" class="size-[18px]" />
+                                    </button>
+                                </flux:modal.trigger>
+
+                                <flux:modal name="delete-note-{{ $note->id }}" class="min-w-[320px]">
+                                    <div class="space-y-6">
+                                        <div class="flex flex-col items-center gap-3 text-center">
+                                            <div
+                                                class="flex size-12 items-center justify-center rounded-2xl bg-red-50 text-red-500 dark:bg-red-950/30">
+                                                <flux:icon name="trash" class="size-6" />
+                                            </div>
+
+                                            <div class="space-y-1">
+                                                <flux:heading size="lg">حذف یادداشت</flux:heading>
+                                                <flux:text class="text-sm text-zinc-500">
+                                                    آیا از حذف این یادداشت مطمئنی؟
+                                                    <br>
+                                                    این عملیات قابل بازگشت نیست.
+                                                </flux:text>
+                                            </div>
                                         </div>
 
-                                        <div class="space-y-1">
-                                            <flux:heading size="lg">حذف یادداشت</flux:heading>
-                                            <flux:text class="text-sm text-zinc-500">
-                                                آیا از حذف این یادداشت مطمئنی؟
-                                                <br>
-                                                این عملیات قابل بازگشت نیست.
-                                            </flux:text>
-                                        </div>
-                                    </div>
+                                        <div class="flex gap-2">
+                                            <flux:modal.close>
+                                                <flux:button variant="ghost" class="flex-1">
+                                                    انصراف
+                                                </flux:button>
+                                            </flux:modal.close>
 
-                                    <div class="flex gap-2">
-                                        <flux:modal.close>
-                                            <flux:button variant="ghost" class="flex-1">
-                                                انصراف
+                                            <flux:button variant="danger" class="flex-1" wire:click="delete('{{ $note->id }}')">
+                                                حذف یادداشت
                                             </flux:button>
-                                        </flux:modal.close>
-
-                                        <flux:button
-                                            variant="danger"
-                                            class="flex-1"
-                                            wire:click="delete('{{ $note->id }}')"
-                                        >
-                                            حذف یادداشت
-                                        </flux:button>
+                                        </div>
                                     </div>
-                                </div>
-                            </flux:modal>
-                        </div>
-                    </footer>
+                                </flux:modal>
+                            </div>
+                        </footer>
 
-                </article>
+                    </article>
 
                 @endforeach
 
@@ -282,7 +255,8 @@
 
     @else
 
-        <section class="flex flex-col items-center justify-center rounded-lg border border-dashed border-zinc-300 px-6 py-20 text-center dark:border-zinc-700">
+        <section
+            class="flex flex-col items-center justify-center rounded-lg border border-dashed border-zinc-300 px-6 py-20 text-center dark:border-zinc-700">
 
             <div class="mb-6 flex size-16 items-center justify-center rounded-lg bg-accent/10 text-accent">
                 <flux:icon name="document-text" class="size-8" />
@@ -296,7 +270,8 @@
                 اولین یادداشتت رو بساز؛ ایده‌ها، برنامه‌ها و فکرهای روزمره‌ات رو اینجا نگه دار.
             </p>
 
-            <flux:button variant="primary" icon="plus" class="shrink-0 mt-6" wire:navigate href="{{ route('note.editor') }}">
+            <flux:button variant="primary" icon="plus" class="shrink-0 mt-6" wire:navigate
+                href="{{ route('note.editor') }}">
                 ساخت اولین یادداشت
             </flux:button>
 
